@@ -1,0 +1,2153 @@
+/* =======================================
+  1. Variables globales (colores, fuentes)
+========================================== */
+:root {
+  --color-primario: #ef892d;
+  --color-secundario: #8a5b3a;
+  --color-terciario: #fefefd;
+  --color-fondo: #e7b485;
+  --color-texto: #1b0a04;
+
+  --fuente-principal: 'Quicksand', sans-serif;
+  --fuente-secundaria: 'Merriweather', serif;
+
+  --max-width: 1200px;
+  --padding-seccion: 2rem;
+}
+
+/* =======================================
+  2. Reset básico y tipografía general
+========================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  font-size: 16px; /* base para rem */
+}
+body {
+  font-family: var(--fuente-principal);
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+/* =======================================
+  3. Encabezados y párrafos
+========================================== */
+h1, h2, h3, h4 {
+  font-family: var(--fuente-secundaria);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  line-height: 1.2;
+}
+p {
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* =======================================
+  4. Clases utilitarias globales
+========================================== */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+.btn-cta {
+  display: inline-block;
+  background-color: var(--color-primario);
+  color: #fff;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  text-align: center;
+  transition: background-color 0.3s ease;
+}
+.btn-cta:hover {
+  background-color: #d97121;
+}
+
+/* Estilos base para el encabezado */
+.site-header {
+  background-color: #1b0a04;
+  color: #fff;
+  padding: 0.75rem 1rem;
+  position: relative;
+  z-index: 1000;
+}
+
+/* Contenedor flexible */
+.header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+/* Logo centrado mediante posición absoluta */
+.logo {
+  position: absolute;
+  top: 0.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+}
+.logo img {
+  max-height: 50px;
+  width: auto;
+  display: block;
+}
+
+
+/* Menú hamburguesa */
+#menu-toggle {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+#menu-toggle::after {
+  content: "Menú";
+  font-size: 0.75rem;
+  color: #fff;
+  margin-top: 0.25rem;
+}
+
+/* Selector de idioma a la izquierda */
+.language-selector button {
+  background-color: #fff;
+  color: #1b0a04;
+  border: none;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+}
+.language-selector img {
+  width: 20px;
+  height: auto;
+}
+.language-options {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #fff;
+  padding: 0.25rem;
+  border-radius: 0.25rem;
+}
+.language-options li a img {
+  width: 20px;
+}
+
+/* Ocultar navegación por defecto */
+.main-nav {
+  display: none;
+}
+
+
+
+/* Hero section */
+#hero {
+  background-image: url('/assets/img/portada.jpg'); /* Ajusta ruta */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  text-align: center;
+  padding: 7rem 1.5rem 4rem;
+  color: #fff;
+  position: relative;
+}
+
+/* Título principal */
+#hero h1 {
+  font-size: 2rem;
+  line-height: 1.3;
+  margin-bottom: 1rem;
+  color: #fefefd;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+/* Subtítulo */
+#hero p {
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+  color: #fefefd;
+}
+
+/* Botón CTA */
+#hero .btn-cta {
+  font-size: 1rem;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--color-primario);
+  color: #fff;
+  border-radius: 0.5rem;
+}
+
+/* Botón flotante WhatsApp */
+#whatsapp-fijo {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  z-index: 1000;
+}
+#whatsapp-fijo img {
+  width: 50px;
+  height: 50px;
+}
+
+/* ===== Sección Nosotros (Responsive - Mobile First) ===== */
+
+#nosotros {
+  padding: 0;
+  margin: 0;
+  background-color: #fefefd;
+  font-family: 'YourBodyFont', sans-serif;
+}
+
+/* Título Nosotros */
+#nosotros h2 {
+  background-color: #e7b485; /* Terracota claro */
+  color: #1b0a04;
+  font-family: 'YourTitleFont', serif;
+  text-align: center;
+  font-size: 1.8rem;
+  padding: 0.8rem;
+  margin: 0;
+}
+
+/* Carrusel */
+.carrusel-nosotros {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding: 1rem;
+  gap: 1rem;
+}
+
+.carrusel-nosotros iframe {
+  flex: 0 0 80%;
+  scroll-snap-align: center;
+  border-radius: 12px;
+  object-fit: cover;
+  max-width: 100%;
+  height: auto;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Texto introductorio */
+.contenedor-nosotros p {
+  background-color: #e7b485; /* Naranja cálido */
+  color: #1b0a04;
+  font-size: 1rem;
+  line-height: 1.6;
+  padding: 1.5rem;
+  margin: 0;
+  text-align: justify;
+  font-family: 'YourBodyFont', sans-serif;
+}
+
+/* Flechas simuladas (decorativas, no funcionales aún) */
+.carrusel-nosotros::before,
+.carrusel-nosotros::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  background-color: #8a5b3a;
+  mask: url('/assets/icons/arrow-left.svg') no-repeat center;
+  -webkit-mask: url('/assets/icons/arrow-left.svg') no-repeat center;
+  mask-size: cover;
+  -webkit-mask-size: cover;
+  opacity: 0.7;
+}
+
+.carrusel-nosotros::after {
+  left: auto;
+  right: 1rem;
+  mask: url('/assets/icons/arrow-right.svg') no-repeat center;
+  -webkit-mask: url('/assets/icons/arrow-right.svg') no-repeat center;
+}
+
+.carrusel-nosotros::before {
+  left: 1rem;
+}
+
+/* ===== Sección ¿Por qué elegirnos? (Mobile First) ===== */
+
+#por-que-elegirnos {
+  background-color: #fefefd;
+  margin: 0;
+  padding: 0;
+  font-family: 'YourBodyFont', sans-serif;
+}
+
+#por-que-elegirnos h2 {
+  background-color: #e7b485; /* Beige claro */
+  color: #1b0a04;
+  font-family: 'YourTitleFont', serif;
+  text-align: center;
+  font-size: 1.8rem;
+  padding: 0.8rem;
+  margin: 0;
+}
+
+/* Carrusel circular */
+.mini-carrusel.circular {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding: 1rem 1rem 0.5rem;
+  justify-content: center;
+  position: relative;
+  gap: 1rem;
+}
+
+.mini-carrusel.circular iframe {
+  flex: 0 0 70%;
+  max-width: 70%;
+  height: auto;
+  scroll-snap-align: center;
+  object-fit: cover;
+  border-radius: 50%;
+  aspect-ratio: 1/1;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Texto de introducción */
+.contenedor-por-que p {
+  padding: 1.5rem;
+  font-size: 1rem;
+  color: #1b0a04;
+  text-align: justify;
+  line-height: 1.6;
+  background-color: #fefefd;
+  margin: 0;
+}
+
+/* Botón CTA */
+.contenedor-por-que .btn-cta {
+  display: block;
+  width: fit-content;
+  margin: 1.5rem auto;
+  padding: 0.6rem 1.2rem;
+  background-color: #ef892d;
+  color: #fefefd;
+  border-radius: 10px;
+  font-weight: bold;
+  text-decoration: none;
+  font-size: 1rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  transition: background-color 0.3s ease;
+}
+
+.contenedor-por-que .btn-cta:hover {
+  background-color: #d97706;
+}
+
+/* Flechas decorativas simuladas (no funcionales) */
+.mini-carrusel.circular::before,
+.mini-carrusel.circular::after {
+  content: '';
+  position: absolute;
+  top: 45%;
+  width: 16px;
+  height: 16px;
+  background-color: #8a5b3a;
+  opacity: 0.6;
+  z-index: 1;
+  mask-size: contain;
+  -webkit-mask-size: contain;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+}
+
+.mini-carrusel.circular::before {
+  left: 1rem;
+  mask-image: url('/assets/icons/arrow-left.svg');
+  -webkit-mask-image: url('/assets/icons/arrow-left.svg');
+}
+
+.mini-carrusel.circular::after {
+  right: 1rem;
+  mask-image: url('/assets/icons/arrow-right.svg');
+  -webkit-mask-image: url('/assets/icons/arrow-right.svg');
+}
+
+/* ===== Sección ¿Qué actividades hacer? (Mobile First) ===== */
+
+#que-hacer {
+  background-color: #fefefd;
+  margin: 0;
+  padding: 0;
+  font-family: 'YourBodyFont', sans-serif;
+}
+
+#que-hacer h2 {
+  background-color: #e7b485; /* Beige claro */
+  color: #1b0a04;
+  font-family: 'YourTitleFont', serif;
+  text-align: center;
+  font-size: 1.8rem;
+  padding: 0.8rem;
+  margin: 0;
+}
+
+/* Carrusel circular */
+.actividades-section .mini-carrusel.circular {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding: 1.5rem 1rem 0.5rem;
+  justify-content: center;
+  position: relative;
+  gap: 1rem;
+}
+
+.actividades-section .mini-carrusel.circular iframe {
+  flex: 0 0 70%;
+  max-width: 70%;
+  height: auto;
+  scroll-snap-align: center;
+  object-fit: cover;
+  border-radius: 50%;
+  aspect-ratio: 1 / 1;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Texto descriptivo */
+.contenedor-actividades p {
+  padding: 1.5rem;
+  font-size: 1rem;
+  color: #1b0a04;
+  text-align: justify;
+  line-height: 1.6;
+  background-color: #fefefd;
+  margin: 0;
+}
+
+/* Botón CTA */
+.contenedor-actividades .btn-cta {
+  display: block;
+  width: fit-content;
+  margin: 1.5rem auto;
+  padding: 0.6rem 1.2rem;
+  background-color: #ef892d;
+  color: #fefefd;
+  border-radius: 10px;
+  font-weight: bold;
+  text-decoration: none;
+  font-size: 1rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  transition: background-color 0.3s ease;
+}
+
+.contenedor-actividades .btn-cta:hover {
+  background-color: #d97706;
+}
+
+/* Flechas decorativas simuladas */
+.actividades-section .mini-carrusel.circular::before,
+.actividades-section .mini-carrusel.circular::after {
+  content: '';
+  position: absolute;
+  top: 45%;
+  width: 16px;
+  height: 16px;
+  background-color: #8a5b3a;
+  opacity: 0.6;
+  z-index: 1;
+  mask-size: contain;
+  -webkit-mask-size: contain;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+}
+
+.actividades-section .mini-carrusel.circular::before {
+  left: 1rem;
+  mask-image: url('/assets/icons/arrow-left.svg');
+  -webkit-mask-image: url('/assets/icons/arrow-left.svg');
+}
+
+.actividades-section .mini-carrusel.circular::after {
+  right: 1rem;
+  mask-image: url('/assets/icons/arrow-right.svg');
+  -webkit-mask-image: url('/assets/icons/arrow-right.svg');
+}
+
+/* ===== Sección Habitaciones (versión responsive) ===== */
+
+#habitaciones {
+  background-color: #fefefd;
+  padding: 0;
+  margin: 0;
+  font-family: 'YourBodyFont', sans-serif;
+}
+
+#habitaciones h2 {
+  background-color: #f6e6d8; /* Fondo claro */
+  color: #1b0a04;
+  text-align: center;
+  font-family: 'YourTitleFont', serif;
+  font-size: 1.8rem;
+  padding: 0.8rem 1rem;
+  margin: 0;
+}
+
+/* Carrusel general horizontal */
+.habitaciones-carrusel {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  gap: 1.2rem;
+  padding: 1.5rem 1rem 2rem;
+}
+
+/* Cada habitación */
+.habitacion {
+  flex: 0 0 90%;
+  scroll-snap-align: center;
+  background-color: #fefefd;
+  border-radius: 12px;
+  text-align: center;
+  position: relative;
+}
+
+/* Carrusel interno de imágenes */
+.carrusel-habitacion {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  gap: 0.8rem;
+  padding: 0.7rem;
+  background-color: #e7b485;
+  border-radius: 16px;
+}
+
+.carrusel-habitacion iframe {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+
+/* Texto del nombre y precio */
+.habitacion h3 {
+  font-size: 1.1rem;
+  color: #1b0a04;
+  font-weight: bold;
+  margin: 1rem 0 0.2rem;
+}
+
+.habitacion .precio {
+  font-size: 1rem;
+  color: #1b0a04;
+  margin-bottom: 0.8rem;
+}
+
+/* Botón CTA */
+.habitacion .btn-cta {
+  background-color: #ef892d;
+  color: #fff;
+  padding: 0.5rem 1.2rem;
+  border-radius: 10px;
+  font-weight: bold;
+  text-decoration: none;
+  font-size: 0.95rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  display: inline-block;
+  transition: background-color 0.3s ease;
+  margin-bottom: 1rem;
+}
+
+.habitacion .btn-cta:hover {
+  background-color: #d77414;
+}
+
+/* Puntos de navegación del carrusel */
+.habitaciones-carrusel::after {
+  content: "";
+  display: block;
+  height: 1rem;
+}
+
+/* Sección de experiencias (contenedor general) */
+.experiencias-section {
+  background-color: #fefefd; /* fondo blanco hueso */
+  padding: 2rem 1rem;
+}
+
+.experiencia-bloque.servicios {
+  background-color: #fcead9; /* beige suave */
+  border-radius: 16px;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  margin-top: 1rem;
+}
+
+/* Título h3 */
+.experiencia-bloque.servicios h3 {
+  font-family: 'Merriweather', serif;
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #1b0a04;
+  margin-bottom: 1.5rem;
+}
+
+/* Carrusel de servicios */
+.carrusel-servicios {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  align-items: center;
+}
+
+/* Cada servicio individual */
+.servicio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+.servicio img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  margin-bottom: 0.5rem;
+}
+
+.servicio p {
+  font-size: 1rem;
+  color: #1b0a04;
+  margin: 0;
+}
+
+
+/* Sección de tours */
+.experiencia-bloque.tours {
+  background-color: #fefefd; /* fondo blanco hueso */
+  padding: 2rem 1rem;
+}
+
+.experiencia-bloque.tours h3 {
+  background-color: #e7b485;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.5rem;
+  border-radius: 0;
+  text-align: center;
+  font-size: 1.5rem;
+  color: #1b0a04;
+  font-family: 'Merriweather', serif;
+}
+
+/* Carrusel tours horizontal */
+.carrusel-tours {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  gap: 1.5rem;
+  padding-bottom: 1rem;
+  scroll-padding: 1rem;
+}
+
+/* Cada tarjeta de tour */
+.tour {
+  scroll-snap-align: center;
+  flex: 0 0 85%;
+  background-color: #fff8f2;
+  border-radius: 16px;
+  padding: 1rem;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+.tour iframe {
+  width: 100%;
+  height: auto;
+  border-radius: 1rem;
+  margin-bottom: 1rem;
+  object-fit: cover;
+}
+
+.tour h4 {
+  font-size: 1.2rem;
+  font-family: 'Poppins', sans-serif;
+  color: #1b0a04;
+  margin-bottom: 0.5rem;
+}
+
+.tour p {
+  font-size: 1rem;
+  font-family: 'Poppins', sans-serif;
+  color: #1b0a04;
+  margin-bottom: 1rem;
+}
+
+.btn-cta {
+  display: inline-block;
+  background-color: #ef892d;
+  color: #fff;
+  padding: 0.6rem 1.2rem;
+  border-radius: 1.2rem;
+  font-weight: bold;
+  font-size: 0.95rem;
+  font-family: 'Poppins', sans-serif;
+  text-decoration: none;
+}
+
+/* ==================
+  Lugares de Interés (Mobile)
+   ================== */
+
+.experiencia-bloque.lugares {
+  background: linear-gradient(to bottom, #fefefd 0%, #fefefd 40%, #e7b485 40%, #e7b485 100%);
+  padding: 2rem 1rem;
+}
+
+.experiencia-bloque.lugares h3 {
+  text-align: center;
+  font-family: 'Merriweather', serif;
+  font-size: 1.5rem;
+  color: #1b0a04;
+  margin-bottom: 2rem;
+}
+
+/* Carrusel horizontal */
+.carrusel-lugares {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  gap: 1.5rem;
+  padding-bottom: 1rem;
+  scroll-padding: 1rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.lugar {
+  flex: 0 0 85%;
+  scroll-snap-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Imagen dentro de marcador */
+.lugar iframe {
+  width: 230px;
+  height: 230px;
+  object-fit: cover;
+  background-color: #fefefd;
+  border: 8px solid #d85c42;
+  margin-bottom: 1rem;
+}
+
+/* Contenedor visual con fondo de marcador */
+.marcador {
+  position: relative;
+  width: 230px;
+  height: 260px;
+  margin: 0 auto 1rem;
+  background-image: url('/assets/img/marker-pin.png'); /* Imagen con forma de marcador */
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Imagen interior del lugar */
+.marcador iframe {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.1);
+}
+
+
+/* Título del lugar */
+.lugar h4 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.2rem;
+  color: #1b0a04;
+  margin-bottom: 0.5rem;
+}
+
+/* Botón */
+.lugar .btn-cta {
+  background-color: #ef892d;
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+  padding: 0.6rem 1.2rem;
+  border-radius: 1.5rem;
+  font-size: 0.95rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/* ===== Sección Galería - Carrusel Estilo ===== */
+.galeria-section {
+  background-color: #fefefd;
+  padding: 2.5rem 1rem;
+  text-align: center;
+}
+
+.galeria-section h2 {
+  font-size: 1.8rem;
+  color: #1b0a04;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+}
+
+/* Carrusel horizontal con scroll */
+.galeria-collage {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+/* Ocultar scrollbar (opcional) */
+.galeria-collage::-webkit-scrollbar {
+  display: none;
+}
+
+.galeria-item {
+  scroll-snap-align: center;
+  flex: 0 0 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* Imágenes de la galería */
+.galeria-item iframe {
+  width: 90%;
+  max-width: 300px;
+  height: auto;
+  border-radius: 1rem;
+  object-fit: cover;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* Puntos indicadores (simples) */
+.galeria-section::after {
+  content: "● ● ● ● ● ● ●";
+  display: block;
+  font-size: 0.8rem;
+  color: #8a5b3a;
+  margin-top: -0.5rem;
+  letter-spacing: 0.3rem;
+}
+
+/* ======= Estilos generales ======= */
+.resenas-section {
+  background-color: #fefefd;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.resenas-section h2 {
+  font-size: 1.8rem;
+  color: #1b0a04;
+  margin-bottom: 2rem;
+  font-weight: 700;
+}
+
+/* ======= Bloques de cada OTA ======= */
+.resenas-bloque {
+  background-color: #fefefd;
+  border-radius: 0.8rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  overflow: hidden;
+  border-top: 1rem solid #e7b485;
+}
+
+.resenas-bloque h3 {
+  font-size: 1.2rem;
+  color: #1b0a04;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.logo-ota {
+  vertical-align: middle;
+}
+
+/* ======= Carrusel de reseñas ======= */
+.carrusel-resenas {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  gap: 1rem;
+  padding: 0 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.carrusel-resenas::-webkit-scrollbar {
+  display: none;
+}
+
+.carrusel-resenas blockquote {
+  flex: 0 0 80%;
+  scroll-snap-align: center;
+  background-color: #fefefd;
+  border-radius: 1rem;
+  padding: 1rem;
+  font-size: 0.9rem;
+  font-style: italic;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  color: #1b0a04;
+  min-height: 80px;
+}
+
+/* ======= Botón de cada bloque ======= */
+.resenas-bloque .btn-cta {
+  display: inline-block;
+  background-color: #ef892d;
+  color: white;
+  padding: 0.6rem 1.2rem;
+  border-radius: 1.5rem;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.resenas-bloque .btn-cta:hover {
+  background-color: #d6741b;
+}
+
+/* ===============================
+  Sección Ubicación - Responsivo móvil
+================================== */
+.ubicacion-section {
+  background-color: #fefefd;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.ubicacion-section h2 {
+  font-size: 1.8rem;
+  color: #1b0a04;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+}
+
+/* Contenedor del mapa */
+.mapa-container {
+  border: 8px solid #8a5b3a; /* Marrón rústico */
+  border-radius: 0.8rem;
+  overflow: hidden;
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 1.5rem;
+}
+
+.mapa-container iframe {
+  width: 100%;
+  height: 300px;
+  display: block;
+}
+
+/* Dirección del hostal */
+.direccion-hostal {
+  font-size: 1rem;
+  color: #1b0a04;
+  margin-bottom: 1.5rem;
+  line-height: 1.4;
+}
+
+/* Botón de Google Maps */
+.ubicacion-section .btn-cta {
+  display: inline-block;
+  background-color: #ef892d;
+  color: white;
+  padding: 0.6rem 1.4rem;
+  border-radius: 1.5rem;
+  font-weight: bold;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+.ubicacion-section .btn-cta:hover {
+  background-color: #d6721a;
+}
+
+/* ==============================
+  Sub-sección Cómo Llegar - Móvil
+============================== */
+.como-llegar {
+  background-color: #fefefd;
+  padding: 2rem 1rem;
+  position: relative;
+}
+
+.como-llegar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3rem;
+  background-color: #ef892d; /* franja superior naranja */
+  border-bottom: 2px solid #8a5b3a;
+}
+
+.como-llegar::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3rem;
+  background-color: #ef892d; /* franja inferior naranja */
+  border-top: 2px solid #8a5b3a;
+}
+
+/* Asegura que el contenido no se superponga con las franjas */
+.como-llegar > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Título */
+.como-llegar h3 {
+  font-size: 1.6rem;
+  color: #1b0a04;
+  margin-bottom: 1.2rem;
+  text-align: center;
+  font-weight: 700;
+}
+
+/* Texto descriptivo */
+.como-llegar p {
+  color: #1b0a04;
+  font-size: 1rem;
+  line-height: 1.6;
+  text-align: justify;
+  margin-bottom: 2rem;
+}
+
+/* Botón */
+.como-llegar .btn-cta {
+  background-color: #ef892d;
+  color: white;
+  font-weight: bold;
+  padding: 0.6rem 1.4rem;
+  border-radius: 1.5rem;
+  text-decoration: none;
+  display: inline-block;
+  margin: 0 auto;
+  transition: background-color 0.3s ease;
+}
+
+.como-llegar .btn-cta:hover {
+  background-color: #d0721a;
+}
+
+/* ==============================
+  Footer - Versión Responsiva
+============================== */
+.footer-section {
+  background-color: #1b0a04;
+  color: #fefefd;
+  text-align: center;
+  padding: 2rem 1rem 6rem; /* espacio inferior extra por el ícono de WhatsApp */
+  font-family: 'Poppins', sans-serif;
+}
+
+.footer-section h2,
+.footer-section h3 {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  color: #fefefd;
+  font-weight: 700;
+  border-bottom: 2px solid #ef892d;
+  display: inline-block;
+  padding-bottom: 0.3rem;
+}
+
+.footer-contacto p,
+.footer-contacto a {
+  color: #fefefd;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.footer-contacto i {
+  margin-right: 0.5rem;
+  color: #ef892d;
+}
+
+.footer-redes,
+.footer-otas {
+  margin-top: 2rem;
+}
+
+.lista-redes,
+.lista-otas {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0;
+  margin: 0.5rem 0;
+}
+
+.lista-redes li i {
+  font-size: 1.4rem;
+  color: #ef892d;
+  transition: transform 0.3s ease;
+}
+
+.lista-redes li i:hover {
+  transform: scale(1.2);
+}
+
+.lista-otas img {
+  width: 30px;
+  height: 30px;
+  transition: transform 0.3s ease;
+}
+
+.lista-otas img:hover {
+  transform: scale(1.2);
+}
+
+.nombre-red {
+  font-size: 0.95rem;
+  color: #fefefd;
+  margin-top: 0.5rem;
+}
+
+/* Pie legal */
+.footer-copy {
+  margin-top: 2rem;
+  font-size: 0.8rem;
+  color: #e7b485;
+}
+
+/* Icono de WhatsApp (fijo) si aplica clase extra */
+.whatsapp-float {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1rem;
+  z-index: 1000;
+}
+
+
+
+/*===============================
+  Desktop (>=1024px): Header CSS
+===============================*/
+@media only screen and (min-width: 1024px) {
+  /* 1) Logo: vuelve al flujo normal, sin centrar absoluto */
+  .site-header .logo {
+    position: static !important;
+    left: auto !important;
+    transform: none !important;
+    margin: 0 !important;
+  }
+
+  /* 2) Contenedor header: layout de escritorio */
+  .site-header .header-container {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    max-width: var(--max-width) !important;
+    margin: 0 auto !important;
+    padding: 0 1rem !important;
+    height: 80px !important;
+  }
+}
+
+/* ============================================
+  Desktop Header Styles (>=1024px)
+  – Conserva intacto todo lo móvil que ya tienes
+============================================= */
+@media only screen and (min-width: 1024px) {
+  /* 1) Header general */
+  .site-header {
+    background-color: var(--color-texto);
+    padding: 1rem 0;
+    position: relative;
+    z-index: 1000;
+  }
+  .site-header .header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 2rem;
+    height: 80px;
+  }
+
+  /* 2) Logo a la izquierda */
+  .site-header .logo {
+    position: static;    /* anula el absolute mobile */
+    margin: 0;
+  }
+  .site-header .logo img {
+    display: block;
+    height: 60px;       /* ajusta si lo quieres más grande o pequeño */
+    width: auto;
+  }
+
+  /* 3) Ocultar el toggle móvil */
+  #menu-toggle {
+    display: none;
+  }
+
+  /* 4) Navegación principal centrada */
+  .main-nav {
+    display: block;
+  }
+  .nav-list {
+    display: flex;
+    gap: 2rem;           /* espacio entre ítems */
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav-list li {
+    position: relative;
+  }
+  .nav-list li a {
+    color: var(--color-terciario);
+    font-weight: 500;
+    font-size: 1rem;
+    padding: 0.5rem 0;
+    transition: border-bottom 0.2s;
+  }
+  .nav-list li a:hover,
+  .nav-list li a:focus,
+  .nav-list li a.active {
+    border-bottom: 2px solid var(--color-terciario);
+  }
+
+  /* 5) Submenús on-hover */
+  .has-submenu .submenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: var(--color-primario);
+    border-radius: 0 0 4px 4px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    z-index: 100;
+  }
+  .has-submenu:hover .submenu,
+  .has-submenu:focus-within .submenu {
+    display: block;
+  }
+  .submenu li a {
+    display: block;
+    padding: 0.5rem 1rem;
+    color: var(--color-terciario);
+    white-space: nowrap;
+  }
+  .submenu li a:hover,
+  .submenu li a:focus {
+    background-color: rgba(0,0,0,0.1);
+  }
+
+  /* 6) Selector de idioma a la derecha */
+  .language-selector {
+    position: relative;
+    margin-left: 2rem;
+  }
+  .language-selector button {
+    background-color: var(--color-terciario);
+    border: none;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    cursor: pointer;
+  }
+  .language-selector button img {
+    width: 24px;
+    height: auto;
+  }
+  .language-options {
+    display: none;
+    position: absolute;
+    top: 110%;
+    right: 0;
+    background-color: var(--color-terciario);
+    border-radius: 4px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    list-style: none;
+    margin: 0;
+    padding: 0.5rem 0;
+  }
+  .language-selector:hover .language-options,
+  .language-selector:focus-within .language-options {
+    display: block;
+  }
+  .language-options li a {
+    display: flex;
+    align-items: center;
+    padding: 0.25rem 0.5rem;
+  }
+}
+
+
+/* ============================================
+   Desktop Hero Styles (>=1024px)
+   – Conserva intacto todo lo móvil que ya tienes
+============================================= */
+@media only screen and (min-width: 1024px) {
+  /* 0) Neutralizar estilos mobile en la sección */
+  #hero {
+    background: none !important;
+    padding: 0 !important;
+    margin: 0;
+  }
+
+  /* 1) Imagen de fondo en .hero-background */
+  .hero-background {
+    position: relative;
+    width: 100%;
+    height: calc(100vh - 80px); /* 100% de viewport menos header */
+    background-image: url('/assets/img/portada.jpg'); /* ruta a tu imagen */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  /* 2) Overlay full */
+  .hero-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(27, 10, 4, 0.6);
+  }
+
+  /* 3) Flex column para repartir título arriba y resto abajo */
+  .hero-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+    padding: 2rem 1.5rem;
+    box-sizing: border-box;
+    text-align: center;
+  }
+
+  /* 4) Ajustes de márgenes para eliminar espacios móviles */
+  .hero-title,
+  .hero-subtitle,
+  .hero-content .btn-cta {
+    margin: 0;
+    padding: 0;
+  }
+
+  /* 5) (Opcional) Pulidos de tamaño y estilo */
+  .hero-title {
+    font-size: 4rem;
+    line-height: 1.2;
+    -webkit-text-stroke: 1.5px var(--color-primario);
+    color: var(--color-terciario);
+  }
+  .hero-subtitle {
+    font-size: 1.5rem;
+    color: var(--color-terciario);
+  }
+  .hero-content .btn-cta {
+    font-size: 1rem;
+    padding: 1rem 2rem;
+  }
+}
+
+/* ============================================
+   Desktop Nosotros Styles (>=1024px)
+   – Conserva intacto todo lo móvil que ya tienes
+============================================= */
+@media only screen and (min-width: 1024px) {
+  /* 1) Ajustes generales de sección */
+  #nosotros {
+    padding: 4rem 0;
+    background-color: var(--color-terciario); /* blanco hueso */
+  }
+
+  /* 2) Grid de dos columnas */
+  .contenedor-nosotros {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  /* 3) Columna izquierda: título + texto con fondo beige */
+  .contenedor-nosotros h2 {
+    grid-column: 1;
+    font-size: 2.5rem;
+    color: var(--color-texto);
+    margin: 0;
+    background-color: var(--color-fondo); /* beige claro */
+    padding: 1rem;
+    border-radius: 8px 8px 0 0;
+  }
+  .contenedor-nosotros p {
+    grid-column: 1;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    font-size: 1rem;
+    line-height: 1.6;
+    padding: 1.5rem;
+    margin: 0;
+    text-align: justify;
+    border-radius: 0 0 8px 8px;
+  }
+
+  /* 4) Columna derecha: carrusel en “tarjeta” blanca */
+  .carrusel-nosotros {
+    grid-column: 2;
+    position: relative;
+    background-color: var(--color-terciario); /* blanco hueso */
+    border-radius: 12px;
+    padding: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+  .carrusel-nosotros img {
+    flex: none;
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+
+  /* 5) Flechas laterales (pseudo-elementos) */
+  .carrusel-nosotros::before,
+  .carrusel-nosotros::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    background-color: var(--color-secundario); /* marrón rústico */
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: 16px 16px;
+    opacity: 0.7;
+    z-index: 10;
+  }
+  .carrusel-nosotros::before {
+    left: -16px;
+    mask-image: url('/assets/icons/arrow-left.svg');
+    -webkit-mask-image: url('/assets/icons/arrow-left.svg');
+  }
+  .carrusel-nosotros::after {
+    right: -16px;
+    mask-image: url('/assets/icons/arrow-right.svg');
+    -webkit-mask-image: url('/assets/icons/arrow-right.svg');
+  }
+}
+
+@media only screen and (min-width: 1024px) {
+  /* ============================================
+     Desktop: sección “¿Por qué elegirnos?”
+  ============================================ */
+  #por-que-elegirnos {
+    padding: 4rem 2rem;
+    background-color: var(--color-terciario);
+  }
+  .contenedor-por-que {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 2rem;
+    align-items: start;
+  }
+  /* Heading en columna 1, fila 1 */
+  .contenedor-por-que h2 {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 2.5rem;
+    margin: 0;
+  }
+  /* Texto en columna 2, misma fila */
+  .contenedor-por-que p {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+  }
+  /* Carrusel circular centrado en columna 1, fila 2 */
+  .contenedor-por-que .mini-carrusel.circular {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: center;
+  }
+  /* CTA en columna 2, fila 2, alineado al inicio */
+  .contenedor-por-que .btn-cta {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0;
+    justify-self: start;
+    align-self: start;
+  }
+
+  /* ============================================
+     Desktop: sección “¿Qué actividades hacer?”
+  ============================================ */
+  #que-hacer {
+    padding: 4rem 2rem;
+    background-color: var(--color-terciario);
+  }
+  .contenedor-actividades {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 2rem;
+    align-items: start;
+  }
+  /* Texto en columna 1, fila 1 */
+  .contenedor-actividades p {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+  }
+  /* Heading + carrusel en columna 2 */
+  .contenedor-actividades h2 {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 2.5rem;
+    margin: 0;
+  }
+  .contenedor-actividades .mini-carrusel.circular {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: center;
+  }
+  /* CTA centrada bajo el texto (columna 1, fila 2) */
+  .contenedor-actividades .btn-cta {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 0;
+    justify-self: center;
+    align-self: start;
+  }
+}
+
+@media only screen and (min-width: 1024px) {
+  /* 1) Sección completa */
+  #habitaciones {
+    background-color: var(--color-terciario);
+    padding: 3rem 0;
+  }
+  #habitaciones h2 {
+    background-color: var(--color-terciario);
+    color: var(--color-texto);
+    font-size: 2.5rem;
+    padding: 1rem 0;
+    margin: 0 0 2rem;
+    text-align: center;
+  }
+
+  /* 2) Carrusel principal: fondo beige y flechas */
+  /* 1) Contenedor horizontal con scroll y centrado del grupo */
+  .habitaciones-carrusel {
+    display: flex;                   /* fila de tarjetas */
+    overflow-x: auto;                /* scroll horizontal */
+    scroll-snap-type: x mandatory;    /* snap al deslizar */
+    -webkit-overflow-scrolling: touch;
+    justify-content: center;         /* centra las dos primeras tarjetas */
+    gap: 2rem;                       /* espacio entre tarjetas */
+    padding: 0;                      /* opcional: quita el padding lateral */
+  }
+  .habitaciones-carrusel::before,
+  .habitaciones-carrusel::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    background-color: var(--color-secundario);
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: 16px 16px;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: 16px 16px;
+    opacity: 0.7;
+    z-index: 10;
+  }
+  .habitaciones-carrusel::before {
+    left: 1rem;
+    mask-image: url('/assets/icons/arrow-left.svg');
+    -webkit-mask-image: url('/assets/icons/arrow-left.svg');
+  }
+  .habitaciones-carrusel::after {
+    right: 1rem;
+    mask-image: url('/assets/icons/arrow-right.svg');
+    -webkit-mask-image: url('/assets/icons/arrow-right.svg');
+  }
+
+  /* 3) Cada tarjeta de habitación: dos por fila */
+  .habitacion {
+    flex: 0 0 40%;                   /* dos tarjetas ocupan 80% del viewport */
+    scroll-snap-align: center;       /* las tarjetas encajan centradas */
+    max-width: 300px;                /* opcional: límite máximo para no crecer demasiado */
+  }
+
+  /* Reactivar scroll horizontal en cada habitación */
+  .habitacion .carrusel-habitacion {
+    display: flex !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch !important;
+    gap: 0.8rem !important;
+    padding: 0.7rem !important;
+  }
+  .habitacion .carrusel-habitacion img {
+    flex: 0 0 100% !important;
+    scroll-snap-align: center !important;
+    width: 100% !important;
+    height: auto !important;
+  }
+}
+
+  /* 5) Título, precio y botón */
+  .habitacion h3 {
+    font-size: 1.25rem;
+    margin: 1rem 0 0.5rem;
+    color: var(--color-texto);
+  }
+  .habitacion .precio {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    color: var(--color-texto);
+  }
+  .habitacion .btn-cta {
+    margin: 0 auto 1rem;
+  }
+
+
+@media only screen and (min-width: 1024px) {
+  /* ==============================
+     Servicios dentro/fuera del hostal
+     ============================== */
+  .experiencia-bloque.servicios {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: var(--color-terciario);
+    padding: 2rem 0;
+  }
+  .experiencia-bloque.servicios h3 {
+    width: 100%;
+    text-align: center;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    font-size: 2.5rem;
+    margin: 0 0 1.5rem;
+    padding: 1rem 0;
+  }
+  .carrusel-servicios {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
+    max-width: var(--max-width);
+    gap: 2rem;
+    padding: 0 2rem;
+    flex-direction: row;
+    overflow: visible;
+  }
+  .servicio {
+    margin: 0;
+    text-align: center;
+  }
+
+  /* ==============================
+     Tours – Actividades
+     ============================== */
+  .experiencia-bloque.tours {
+    background-color: var(--color-terciario);
+    padding: 2rem 0 0;
+  }
+  .experiencia-bloque.tours h3 {
+    width: 100%;
+    text-align: center;
+    color: var(--color-texto);
+    font-size: 2.5rem;
+    margin: 0 0 2rem;
+  }
+  .carrusel-tours {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    background-color: var(--color-fondo);
+    padding: 2rem var(--padding-seccion);
+    overflow: hidden;
+  }
+  .carrusel-tours::before,
+  .carrusel-tours::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    background-color: var(--color-secundario);
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: 16px 16px;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: 16px 16px;
+    opacity: 0.7;
+    z-index: 10;
+  }
+  .carrusel-tours::before {
+    left: 1rem;
+    mask-image: url('/assets/icons/arrow-left.svg');
+    -webkit-mask-image: url('/assets/icons/arrow-left.svg');
+  }
+  .carrusel-tours::after {
+    right: 1rem;
+    mask-image: url('/assets/icons/arrow-right.svg');
+    -webkit-mask-image: url('/assets/icons/arrow-right.svg');
+  }
+  .tour {
+    flex: 0 0 calc((100% - 2*2rem)/3);
+    max-width: 300px;
+    background-color: var(--color-terciario);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    text-align: center;
+    padding: 1rem;
+  }
+
+  /* ==============================
+     Lugares de Interés
+     ============================== */
+  .experiencia-bloque.lugares {
+    background-color: var(--color-terciario);
+    padding: 2rem 0;
+  }
+  .experiencia-bloque.lugares h3 {
+    width: 100%;
+    text-align: center;
+    color: var(--color-texto);
+    font-size: 2.5rem;
+    margin: 0 0 2rem;
+  }
+  .carrusel-lugares {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    background-color: var(--color-fondo);
+    padding: 2rem var(--padding-seccion);
+    overflow: hidden;
+  }
+  .carrusel-lugares::before,
+  .carrusel-lugares::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    background-color: var(--color-secundario);
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: 16px 16px;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: 16px 16px;
+    opacity: 0.7;
+    z-index: 10;
+  }
+  .carrusel-lugares::before {
+    left: 1rem;
+    mask-image: url('/assets/icons/arrow-left.svg');
+    -webkit-mask-image: url('/assets/icons/arrow-left.svg');
+  }
+  .carrusel-lugares::after {
+    right: 1rem;
+    mask-image: url('/assets/icons/arrow-right.svg');
+    -webkit-mask-image: url('/assets/icons/arrow-right.svg');
+  }
+  .lugar {
+    flex: 0 0 calc((100% - 2*4rem)/3);
+    text-align: center;
+  }
+  .marcador {
+    width: 220px;
+    height: 260px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    margin: 0 auto 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .marcador img {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 6px rgba(0,0,0,0.1);
+  }
+  .lugar h4,
+  .lugar .btn-cta {
+    display: inline-block;
+    background-color: var(--color-terciario);
+    border-radius: 999px;
+    padding: 0.75rem 2rem;
+    margin: 0.5rem 0;
+    color: var(--color-texto);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .lugar .btn-cta {
+    margin-top: 1rem;
+  }
+}
+
+@media only screen and (min-width: 1024px) {
+  /* Ajustes generales de Galería */
+  .galeria-section {
+    padding: 4rem 2rem;
+    background-color: var(--color-terciario);
+  }
+  .galeria-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    color: var(--color-texto);
+    text-align: center;
+  }
+
+  /* Collage en grid de 3x3 */
+  .galeria-collage {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    grid-template-rows: repeat(3, 1fr);
+    gap: 1rem;
+    max-width: var(--max-width);
+    margin: 0 auto;
+  }
+
+  /* Cada imagen ocupa totalmente su celda */
+  .galeria-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 1rem;
+    display: block;
+  }
+
+  /* Ubicación explícita de cada item */
+  .galeria-item:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .galeria-item:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .galeria-item:nth-child(3) {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  .galeria-item:nth-child(4) {
+    grid-column: 2;
+    grid-row: 1 / 4; /* ocupa las 3 filas centrales */
+  }
+  .galeria-item:nth-child(5) {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .galeria-item:nth-child(6) {
+    grid-column: 3;
+    grid-row: 2;
+  }
+  .galeria-item:nth-child(7) {
+    grid-column: 3;
+    grid-row: 3;
+  }
+}
+
+@media only screen and (min-width: 1024px) {
+  /* =========================================
+     Desktop: Sub­sección Reseñas
+     ========================================= */
+  .resenas-section {
+    background-color: var(--color-terciario);
+    padding: 4rem 2rem;
+  }
+  .resenas-section h2 {
+    font-size: 2.5rem;
+    color: var(--color-texto);
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .resenas-bloque {
+    padding: 2rem var(--padding-seccion);
+    background-color: var(--color-terciario);
+    margin-bottom: 2rem;
+  }
+  .resenas-bloque h3 {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 2rem;
+    color: var(--color-texto);
+    margin-bottom: 1.5rem;
+  }
+
+  .carrusel-resenas {
+    display: flex;
+    gap: 2rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 1rem;
+  }
+  .carrusel-resenas blockquote {
+    flex: 0 0 20%;
+    scroll-snap-align: center;
+    background-color: var(--color-fondo);
+    padding: 1.25rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    font-style: italic;
+    color: var(--color-texto);
+    line-height: 1.4;
+  }
+
+  .resenas-bloque .btn-cta {
+    display: block;
+    width: fit-content;
+    margin: 2rem auto 0;
+    background-color: var(--color-primario);
+    color: var(--color-terciario);
+    padding: 0.75rem 1.5rem;
+    border-radius: 2rem;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+}
+
+@media only screen and (min-width: 1024px) {
+  /* ───────────────────────────────────────────────────────
+     Ubicación (desktop)
+     ─────────────────────────────────────────────────────── */
+  .ubicacion-section {
+    background-color: var(--color-terciario);
+    padding: 0;
+  }
+  .ubicacion-section h2 {
+    background-color: var(--color-terciario);
+    color: var(--color-texto);
+    font-size: 2.5rem;
+    text-align: center;
+    padding: 2rem 0;
+    margin: 0;
+  }
+  .mapa-container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    border: 16px solid var(--color-secundario);
+    border-radius: 0.8rem;
+    overflow: hidden;
+    height: 400px;
+  }
+  .mapa-container iframe {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .direccion-hostal {
+    font-size: 1.2rem;
+    color: var(--color-texto);
+    text-align: center;
+    margin: 2rem 0 1rem;
+  }
+  .ubicacion-section > .btn-cta {
+    display: block;
+    margin: 0 auto 3rem;
+    padding: 1rem 2rem;
+    font-size: 1rem;
+  }
+
+  /* ───────────────────────────────────────────────────────
+     Cómo Llegar (desktop)
+     ─────────────────────────────────────────────────────── */
+  .como-llegar {
+    background-color: var(--color-terciario);
+    padding: 0;
+    margin: 0;
+    /* quitar franjas móviles */
+  }
+  .como-llegar::before,
+  .como-llegar::after {
+    display: none;
+  }
+  .como-llegar h3 {
+    background-color: var(--color-primario);
+    color: var(--color-texto);
+    font-size: 2.5rem;
+    text-align: center;
+    padding: 2rem 0;
+    margin: 0;
+  }
+  .como-llegar p {
+    background-color: var(--color-terciario);
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 2rem;
+    text-align: justify;
+    line-height: 1.6;
+  }
+  .como-llegar .mapa-indicativo {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+  .como-llegar .btn-cta#btn-mapa-creativo {
+    display: inline-block;
+    margin: 2rem auto;
+    padding: 1rem 2rem;
+    font-size: 1rem;
+  }
+}
+
+@media only screen and (min-width: 1024px) {
+  /* ===== Desktop Footer ===== */
+  .footer-section {
+    padding: 4rem 2rem 2rem;
+  }
+
+  /* Contenedor en tres columnas */
+  .footer-contenido {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    gap: 2rem;
+  }
+
+  /* Cada bloque ocupa el mismo ancho */
+  .footer-contacto,
+  .footer-redes,
+  .footer-otas {
+    flex: 1;
+  }
+
+  /* Contacto: alineado a la izquierda */
+  .footer-contacto {
+    text-align: left;
+  }
+  .footer-contacto h2 {
+    margin-bottom: 1.5rem;
+  }
+  .footer-contacto p {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 0.75rem;
+  }
+
+  /* Redes sociales: centrado */
+  .footer-redes {
+    text-align: center;
+  }
+  .footer-redes h3 {
+    margin-bottom: 1rem;
+  }
+  .lista-redes {
+    justify-content: center;
+    gap: 1.5rem;
+  }
+
+  /* OTAs: alineado a la derecha */
+  .footer-otas {
+    text-align: right;
+  }
+  .footer-otas h3 {
+    margin-bottom: 1rem;
+  }
+  .lista-otas {
+    justify-content: flex-end;
+    gap: 1.5rem;
+  }
+
+  /* Iconos y enlaces */
+  .lista-redes li i,
+  .lista-otas img {
+    transition: transform 0.2s ease;
+  }
+  .lista-redes li i:hover,
+  .lista-otas img:hover {
+    transform: scale(1.2);
+  }
+
+  /* Pie de página centrado */
+  .footer-copy {
+    max-width: var(--max-width);
+    margin: 2rem auto 0;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--color-fondo);
+  }
+}

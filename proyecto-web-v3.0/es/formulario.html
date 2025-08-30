@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Consulta Disponibilidad - Casa Hostal Antawara</title>
+
+  <!-- Hoja de estilos personalizada -->
+  <link rel="stylesheet" href="../../4-css/formulario.css" />
+
+  <!-- Íconos si se usan -->
+  <script src="https://kit.fontawesome.com/tu-codigo.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <!-- ========== ENCABEZADO ========== -->
+  <header>
+    <nav class="navbar" aria-label="Menú principal">
+      <a href="../../3-html/1-index.html" class="logo">
+        <img src="../../2-img/1-logo/logo-antawara.png" alt="Logotipo Casa Hostal Antawara" width="100" />
+      </a>
+      <ul class="menu">
+        <li><a href="../../3-html/1-index.html">Inicio</a></li>
+        <li><a href="../../3-html/1-index.html#habitaciones">Habitaciones</a></li>
+        <li><a href="../../3-html/1-index.html#experiencias">Experiencias</a></li>
+        <li><a href="../../3-html/1-index.html#footer">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ========== FORMULARIO DE CONSULTA ========== -->
+  <main id="formulario-disponibilidad">
+    <h1>Consulta Disponibilidad</h1>
+
+    <form action="../../6-php/reservas.php" method="post" id="form-reserva">
+      <!-- Fechas -->
+      <fieldset>
+        <legend>Fechas de estancia</legend>
+        <label for="fecha-llegada">Fecha de llegada*</label>
+        <input type="date" id="fecha-llegada" name="fecha_llegada" required />
+        <label for="fecha-salida">Fecha de salida*</label>
+        <input type="date" id="fecha-salida" name="fecha_salida" required />
+      </fieldset>
+
+      <!-- Datos personales -->
+      <fieldset>
+        <legend>Datos del huésped</legend>
+        <label for="nombres">Nombres*</label>
+        <input type="text" id="nombres" name="nombres" required />
+        <label for="apellidos">Apellidos*</label>
+        <input type="text" id="apellidos" name="apellidos" required />
+        <label for="tipo-id">Tipo de identificación*</label>
+        <select id="tipo-id" name="tipo_id" required>
+          <option value="">Seleccione</option>
+          <option value="CC">Cédula de Ciudadanía</option>
+          <option value="CE">Cédula de Extranjería</option>
+          <option value="PA">Pasaporte</option>
+          <option value="TI">Tarjeta de Identidad</option>
+          <option value="Otro">Otro</option>
+        </select>
+        <label for="numero-id">Número de identificación*</label>
+        <input type="text" id="numero-id" name="numero_id" required />
+        <label for="nacionalidad">Nacionalidad*</label>
+        <select id="nacionalidad" name="nacionalidad" required>
+          <option value="">Seleccione país</option>
+          <option value="Colombia">Colombia</option>
+          <option value="Chile">Chile</option>
+          <option value="España">España</option>
+          <option value="México">México</option>
+          <option value="Otro">Otro</option>
+        </select>
+        <label for="correo">Correo electrónico*</label>
+        <input type="email" id="correo" name="correo" required />
+        <label for="telefono">Teléfono / WhatsApp*</label>
+        <input type="tel" id="telefono" name="telefono" required />
+        <label for="direccion">Dirección</label>
+        <input type="text" id="direccion" name="direccion" />
+      </fieldset>
+
+      <!-- Selección de habitación -->
+      <fieldset>
+        <legend>Habitación y ocupación</legend>
+        <label for="habitacion">Habitación*</label>
+        <input type="text" id="habitacion" name="habitacion" value="(autodetectar o elegir)" readonly />
+        <label for="cambiar-habitacion">Cambiar habitación</label>
+        <select id="cambiar-habitacion" name="cambiar_habitacion">
+          <option value="">Seleccione otra habitación</option>
+          <option value="Girasol">Girasol - 2 Personas</option>
+          <option value="Cayena">Cayena - 3 Personas</option>
+          <option value="Malva">Malva - 2 Personas</option>
+          <option value="Orquídea">Orquídea - 5 Personas</option>
+        </select>
+        <label for="num-personas">Número de personas*</label>
+        <select id="num-personas" name="num_personas" required>
+          <option value="">Seleccione</option>
+          <option value="1">1 persona</option>
+          <option value="2">2 personas</option>
+          <option value="3">3 personas</option>
+          <option value="4">4 personas</option>
+        </select>
+        <label for="mensaje">Mensaje / Peticiones especiales</label>
+        <textarea id="mensaje" name="mensaje" rows="4" placeholder="¿Tienes alguna solicitud especial?"></textarea>
+      </fieldset>
+
+      <button type="submit" class="btn-enviar">Enviar Consulta</button>
+    </form>
+  </main>
+
+  <!-- ========== PIE DE PÁGINA ========= -->
+  <footer id="footer-formulario">
+    <h2>Normas y políticas</h2>
+    <p>Revisa nuestras políticas antes de confirmar tu reserva. Aplica para cancelaciones, reembolsos y cambios.</p>
+    <div class="documentos-legales">
+      <a href="../../docs/politica-privacidad.pdf" target="_blank">Política de Privacidad</a> |
+      <a href="../../docs/politica-cancelacion.pdf" target="_blank">Política de Cancelación</a> |
+      <a href="../../docs/terminos-condiciones.pdf" target="_blank">Términos y Condiciones</a> |
+      <a href="../../docs/reglamento-casa.pdf" target="_blank">Reglamento</a>
+    </div>
+    <p>&copy; 2025 Casa Hostal Antawara</p>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a href="https://wa.me/573015740959" class="whatsapp-btn" target="_blank" aria-label="Chatea con nosotros">
+    <img src="../../2-img/13-social-media/whatsapp.png" alt="WhatsApp" width="50" />
+  </a>
+</body>
+</html>
